@@ -876,6 +876,12 @@ final class Operations
             return new WP_Error('wc_products_list_not_revertable', implode(' ', $preview['reasons']));
         }
 
+        // Everything already put back, or changed again since: a revert would
+        // write nothing and only leave an empty batch in History.
+        if ($preview['would_revert'] === 0) {
+            return new WP_Error('nothing_to_undo', $preview['reverted_by'] !== null ? 'This batch has already been undone; nothing is left to put back.' : 'Every item in this batch has changed since; an undo would put nothing back.');
+        }
+
         $result = self::dispatch('POST', '/wc-products-list/v1/log/batch/'.$batchId.'/revert', ['fields' => 'id'], [ListMode::HEADER => '1']);
 
         if (is_wp_error($result)) {

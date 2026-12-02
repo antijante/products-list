@@ -107,6 +107,21 @@ class AbilitiesTest extends TestCase
         $this->assertSame('20', wc_get_product($b->get_id())->get_regular_price());
     }
 
+    public function test_a_second_undo_is_refused_and_leaves_no_empty_batch(): void
+    {
+        $product = $this->simpleProduct(['regular_price' => '10']);
+        $applied = $this->ability('apply-edit', ['ids' => [$product->get_id()], 'changes' => ['regular_price' => '15'], 'dry_run' => false]);
+        $this->assertSame(1, $this->ability('undo-batch', ['batch_id' => $applied['batch_id'], 'dry_run' => false])['count']);
+
+        $before = $this->ability('list-batches', ['source' => 'revert'])['total'];
+        $again = $this->ability('undo-batch', ['batch_id' => $applied['batch_id'], 'dry_run' => false]);
+
+        $this->assertWPError($again);
+        $this->assertSame('nothing_to_undo', $again->get_error_code());
+        $this->assertSame($before, $this->ability('list-batches', ['source' => 'revert'])['total']);
+        $this->assertSame('10', wc_get_product($product->get_id())->get_regular_price());
+    }
+
     public function test_undo_leaves_an_item_changed_since_as_it_is(): void
     {
         $product = $this->simpleProduct(['regular_price' => '10']);

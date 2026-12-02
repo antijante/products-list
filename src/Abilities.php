@@ -161,7 +161,7 @@ final class Abilities implements Module
             ])],
         ]), [self::class, 'getBatch'], $canLog, $meta(true, false, true));
 
-        self::ability('undo-batch', __('Undo a catalog change batch', 'antijante-products-list'), sprintf('Put back the fields one batch changed, through the change log\'s own revert, as one new batch (source revert). An item changed again since the batch is left as it is, as History does. dry_run is true unless set to false: it lists each field now and what it would go back to. A batch of trash, restore or duplicate, of more than one user, or of more than %d items is refused.', $max), $object([
+        self::ability('undo-batch', __('Undo a catalog change batch', 'antijante-products-list'), sprintf('Put back the fields one batch changed, through the change log\'s own revert, as one new batch (source revert). An item changed again since the batch is left as it is, as History does. dry_run is true unless set to false: it lists each field now and what it would go back to. A batch of trash, restore or duplicate, of more than one user, or of more than %d items is refused, and so is one with nothing left to put back (already undone, or every item changed since: nothing_to_undo).', $max), $object([
             'batch_id' => $batchId,
             'dry_run' => $dryRun,
         ], ['batch_id']), $object([
