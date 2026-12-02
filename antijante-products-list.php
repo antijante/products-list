@@ -4,7 +4,7 @@
 Plugin Name:  Antijante Products List
 Plugin URI:   https://github.com/antijante/products-list
 Description:  A fast DataViews product catalog for WooCommerce with variations inline, bulk editing, scheduled sales and a change log. Antijante's fork of Genero's WooCommerce Products List.
-Version:      0.5.2
+Version:      0.6.0
 Requires at least: 6.8
 Requires PHP: 8.2
 Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('ANTIJANTE_PRODUCTS_LIST_VERSION', '0.5.2');
+define('ANTIJANTE_PRODUCTS_LIST_VERSION', '0.6.0');
 define('ANTIJANTE_PRODUCTS_LIST_FILE', __FILE__);
 define('ANTIJANTE_PRODUCTS_LIST_PATH', __DIR__);
 
