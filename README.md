@@ -19,6 +19,7 @@ Requires WordPress 6.8+ (developed on 7.1), WooCommerce 11.0+ (developed on 11.1
 - **Saves.** Optimistic row updates. Variations are saved first through one cross-parent batch route, then products in parallel chunks, with progress, per-item errors (the editor stays open with Retry), rollback of failed rows and a snackbar summary with Undo.
 - **Actions.** Duplicate, publish / move to draft, feature, trash (with Undo), restore, delete permanently (Trash only), enable/disable variations, row History.
 - **Change log and revert.** Every field change made through the list is one log row (who, when, object, field, old → new, batch, source, outcome). The History screen groups rows into batches ("Sale price on 220 variations of 5 products") with "Show changes" and filters by user, field, item, source and time. **Revert batch** puts the old values back, skips values changed since unless you confirm, and is itself logged as a batch.
+- **Abilities (MCP).** On WordPress with the Abilities API, the Catalog's edits, actions and change log are abilities under `antijante-products-list/`, public to a site's MCP server: `preview-edit`, `apply-edit`, `batch-variations`, `run-action`, `list-batches`, `get-batch`, `undo-batch`. They drive the plugin's own REST routes, so a write is the same save, log row (source `mcp`) and Undo as one made on the page. See docs/contracts.md §3.7.
 - **Extension API.** Declarative PHP fields, filters and actions, and a JS API with `wp.hooks` filters. See [docs/extension-api.md](docs/extension-api.md) and [examples/extension-demo.js](examples/extension-demo.js). The gds-woo-i18n integration (per-language columns, quick-edit tabs, "Missing in …" filters, copy/clear/find-and-replace/market-price tools) is built on it.
 
 ## Install
@@ -73,6 +74,7 @@ The Catalog screen and the plugin's REST routes need `edit_products` (shop manag
 - Bulk edit and every multi-row save: `POST /wc/v3/products/batch` and `/wc-products-list/v1/variations/batch` need **`edit_others_products`** (WooCommerce's rule for batch writes). The settings payload exposes it as `caps.editOthers`.
 - Actions (`/wc-products-list/v1/actions/{action}`) check `delete_post` / `edit_post` / `publish_post` per id, plus `manage_woocommerce` for duplicate.
 - History and revert need `edit_others_products`.
+- The abilities ask what the route they drive asks: `preview-edit` and `apply-edit` the list capability plus wc/v3's batch check (`edit_others_products`), `batch-variations` the variations batch route's, `run-action` the list capability (and each action's own per-id check), `list-batches`, `get-batch` and `undo-batch` the log capability.
 
 A role with `edit_products` but not `edit_others_products` can browse and quick-edit its own products, but cannot bulk edit.
 

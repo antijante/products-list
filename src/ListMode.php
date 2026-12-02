@@ -23,12 +23,13 @@ final class ListMode
      * Where a write came from. The app sends `quick`, `bulk` or `extension`;
      * the plugin itself sets `action` and `revert` on its own nested
      * requests; `i18n` marks a translation write outside wc/v3 (gds-woo-i18n's
-     * attribute-term translations, contracts §3.6). Defaults to `quick`. The
-     * log table stores exactly these.
+     * attribute-term translations, contracts §3.6); `mcp` marks a write made
+     * through the abilities (src/Abilities.php). Defaults to `quick`. The log
+     * table stores exactly these.
      */
     public const SOURCE_HEADER = 'X-WC-Products-List-Source';
 
-    public const SOURCES = ['quick', 'bulk', 'action', 'extension', 'revert', 'i18n'];
+    public const SOURCES = ['quick', 'bulk', 'action', 'extension', 'revert', 'i18n', 'mcp'];
 
     /**
      * A batch id is a UUID v4, as the app generates. Anything else in the

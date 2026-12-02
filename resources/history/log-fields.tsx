@@ -20,6 +20,7 @@ export const SOURCE_OPTIONS = [
 	{ value: 'extension', label: __( 'Extension', 'antijante-products-list' ) },
 	{ value: 'revert', label: __( 'Revert', 'antijante-products-list' ) },
 	{ value: 'i18n', label: __( 'Translations', 'antijante-products-list' ) },
+	{ value: 'mcp', label: __( 'MCP', 'antijante-products-list' ) },
 ];
 
 export const ACTION_OPTIONS = [

@@ -26,6 +26,7 @@ class Plugin
         Actions::class,
         Fields::class,
         EditScreenEmbed::class,
+        Abilities::class,
     ];
 
     public const FILTER_MODULES = 'antijante_products_list/modules';
