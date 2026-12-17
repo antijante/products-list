@@ -38,7 +38,7 @@ export function createStockStatusField( settings: Settings ): ProductField {
 		label: __( 'Stock', 'antijante-products-list' ),
 		elements: settings.stockStatuses,
 		// wc/v3 validates `stock_status` against its enum: one value at a time.
-		filterBy: { operators: [ 'is' ], isPrimary: true },
+		filterBy: { operators: [ 'is' ] },
 		// Sorted by the managed quantity (Rest\ListQuery `orderby=stock_quantity`):
 		// ascending puts what is out and what is low first, the restock view.
 		enableSorting: true,

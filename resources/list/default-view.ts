@@ -11,7 +11,7 @@ import type { ColumnStyle, ProductField, Settings } from '../types';
 
 export const PER_PAGE_SIZES = [ 20, 50, 100 ];
 
-export const DEFAULT_PER_PAGE = 20;
+export const DEFAULT_PER_PAGE = 50;
 
 /**
  * Money and stock before the wide taxonomy column, so they stay on screen at
@@ -87,7 +87,8 @@ export function createDefaultView( settings: Settings, fields: ProductField[] = 
 		perPage: DEFAULT_PER_PAGE,
 		search: '',
 		filters: [],
-		sort: { field: 'date_created', direction: 'desc' },
+		// The shop's own order: what WooCommerce's "Default sorting" shows, by name where no order is set.
+		sort: { field: 'menu_order', direction: 'asc' },
 		titleField: 'name',
 		mediaField: 'images',
 		showMedia: true,

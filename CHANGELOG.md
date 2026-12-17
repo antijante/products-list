@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The list opens in the shop's own order (`menu_order`, then the name) instead of newest first, 50 products a page instead of 20. A view a user has saved keeps its sort and page size.
+- Categories is the filter that is always in the bar. Stock has moved under "Add filter".
+
 ## 0.6.0 (2026-12-02): Antijante Products List
 
 The plugin is Antijante's fork of Genero's WooCommerce Products List (https://github.com/generoi/wp-woocommerce-products-list, 0.5.2), renamed to an Antijante plugin. Nothing it does changes.

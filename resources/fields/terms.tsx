@@ -221,7 +221,8 @@ function termsField( spec: TermsFieldSpec ): ProductField {
 		type: 'array',
 		label: spec.label,
 		enableSorting: false,
-		filterBy: { operators: [ 'isAny', 'isNone' ] },
+		// The category is the filter that is always in the bar; the others are under "Add filter".
+		filterBy: { operators: [ 'isAny', 'isNone' ], isPrimary: spec.id === 'categories' },
 		getElements: () => termElements( spec.taxonomy ),
 		render: ( { item } ) => <TermsCell terms={ valueOf( item, spec.id ) as RawTerm[] | undefined } />,
 		getValue: ( { item } ) => ( ( valueOf( item, spec.id ) as RawTerm[] | undefined ) ?? [] ).map( ( term ) => term.id ),
