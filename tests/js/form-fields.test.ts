@@ -304,4 +304,12 @@ describe( 'quick edit Name with entities', () => {
 		expect( typed( 'Socks & laces 2' ) ).toEqual( { name: 'Socks & laces 2' } );
 		expect( effectiveEdits( typed( 'Socks & laces 2' ), merged.data, merged.mixed ) ).toEqual( { name: 'Socks & laces 2' } );
 	} );
+
+	it( 'a stock below zero that the product already has does not stop a quick edit', () => {
+		const stock = field( 'stock_quantity', { type: 'integer', rest: { fields: [ 'stock_quantity' ], applies: { product: true, variation: true } }, edit: { group: 'inventory', bulk: 'integer' } } );
+		const { formFields } = formFor( [ stock ], [ simple( 1, { manage_stock: true, stock_quantity: -1, backorders: 'yes' } ) ], false );
+
+		expect( validateFormData( { stock_quantity: -1 }, formFields as never ) ).toEqual( [] );
+		expect( validateFormData( { stock_quantity: -4 }, formFields as never ) ).toHaveLength( 1 );
+	} );
 } );

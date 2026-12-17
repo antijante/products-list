@@ -425,11 +425,13 @@ export function toFormFields( fields: ProductField[], options: FormFieldOptions 
 			}
 
 			if ( numericKindOf( field ) === 'integer' ) {
+				// Orders beyond the stock take it below zero: the number the product has never stops a save of something else.
+				const isStored = ( value: unknown ) => rows.some( ( row ) => String( readFieldValue( field, row ) ?? '' ) === String( value ?? '' ) );
 				const custom = formField.isValid?.custom as ( ( item: FormData, def: never ) => string | null ) | undefined;
 
 				formField.isValid = {
 					...formField.isValid,
-					custom: ( item, def ) => integerMessage( item[ field.id ], allowsNegative( field.id ) ) ?? ( custom ? custom( item, def as never ) : null ),
+					custom: ( item, def ) => integerMessage( item[ field.id ], allowsNegative( field.id ) || isStored( item[ field.id ] ) ) ?? ( custom ? custom( item, def as never ) : null ),
 				};
 			}
 		}
